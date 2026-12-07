@@ -1,1 +1,1 @@
-# WindowsFormsApp44
+#  stock control management system
