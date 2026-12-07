@@ -73,8 +73,7 @@ namespace Hansaka_017_GUI_CW_2026
             {
                 db.conn.Open();
 
-                db.cmd.CommandText =
-                    "SELECT ISNULL(MAX(CAST(SUBSTRING(supplierID,2,10) AS INT)),0) FROM SUPPLIERST";
+                db.cmd.CommandText ="SELECT ISNULL(MAX(CAST(SUBSTRING(supplierID,2,10) AS INT)),0) FROM SUPPLIERST";
                 db.cmd.Parameters.Clear();
                 int last = (int)db.cmd.ExecuteScalar();
                 string newId = "S" + (last + 1).ToString("000");

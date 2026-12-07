@@ -137,7 +137,7 @@ namespace Hansaka_017_GUI_CW_2026
                 {
                     tx.Rollback();
                     MessageBox.Show("Not enough stock available. Available: " + txtStock.Text,
-                       "Insufficient stock", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                    "Insufficient stock", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
                 db.cmd.CommandText = "SELECT ISNULL(MAX(CAST(SUBSTRING(purchaseID,2,10) AS INT)),0) FROM PURCHASEST";
@@ -221,7 +221,7 @@ namespace Hansaka_017_GUI_CW_2026
             txtQuantity.Clear();
             txtTotal.Clear();
         }
-//----------------------------------purchasDropDwn refresh------------------------------------------------------
+//----------------------------------------------------------------------------------------
         
 
         private void cboItem_DropDown(object sender, EventArgs e)

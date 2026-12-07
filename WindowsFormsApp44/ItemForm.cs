@@ -146,16 +146,14 @@ namespace Hansaka_017_GUI_CW_2026
             {
                 db.conn.Open();
 
-                // අලුත් ID එක (I001, I002, ...)
-                db.cmd.CommandText =
-                    "SELECT ISNULL(MAX(CAST(SUBSTRING(itemID,2,10) AS INT)),0) FROM ITEMST";
+             
+                db.cmd.CommandText = "SELECT ISNULL(MAX(CAST(SUBSTRING(itemID,2,10) AS INT)),0) FROM ITEMST";
                 db.cmd.Parameters.Clear();
                 int last = (int)db.cmd.ExecuteScalar();
                 string newId = "I" + (last + 1).ToString("000");
 
-                db.cmd.CommandText =
-                    "INSERT INTO ITEMST (itemID, itemNAME, catogary, unitPRICE, quantity, supplierID) " +
-                    "VALUES (@id, @name, @cat, @price, @qty, @sup)";
+                db.cmd.CommandText ="INSERT INTO ITEMST (itemID, itemNAME, catogary, unitPRICE, quantity, supplierID) " +
+                                     "VALUES (@id, @name, @cat, @price, @qty, @sup)";
                 db.cmd.Parameters.Clear();
                 db.cmd.Parameters.AddWithValue("@id", newId);
                 db.cmd.Parameters.AddWithValue("@name", txtItemName.Text.Trim());
@@ -170,8 +168,7 @@ namespace Hansaka_017_GUI_CW_2026
             }
             catch (SqlException)
             {
-                MessageBox.Show("Can not add item. Check database connection", "Database error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Can not add item. Check database connection", "Database error",MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -194,9 +191,8 @@ namespace Hansaka_017_GUI_CW_2026
             try
             {
                 db.conn.Open();
-                db.cmd.CommandText =
-                    "UPDATE ITEMST SET itemNAME=@name, catogary=@cat, unitPRICE=@price, " +
-                    "quantity=@qty, supplierID=@sup WHERE itemID=@id";
+                db.cmd.CommandText ="UPDATE ITEMST SET itemNAME=@name, catogary=@cat, unitPRICE=@price, " +
+                                     "quantity=@qty, supplierID=@sup WHERE itemID=@id";
                 db.cmd.Parameters.Clear();
                 db.cmd.Parameters.AddWithValue("@id", txtItemID.Text);
                 db.cmd.Parameters.AddWithValue("@name", txtItemName.Text.Trim());
@@ -225,13 +221,11 @@ namespace Hansaka_017_GUI_CW_2026
         {
             if (txtItemID.Text == "")
             {
-                MessageBox.Show("Please select an item to delete", "Selection error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please select an item to delete", "Selection error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            DialogResult result = MessageBox.Show("Are you sure you want to delete this item?",
-                "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            DialogResult result = MessageBox.Show("Are you sure you want to delete this item?", "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (result != DialogResult.Yes) return;
 
             Connection db = new Connection();
@@ -249,15 +243,14 @@ namespace Hansaka_017_GUI_CW_2026
             }
             catch (SqlException ex)
             {
-                if (ex.Number == 547) //// Foreign Key error
+                if (ex.Number == 547)
                 {
                     MessageBox.Show("Cannot delete item. It has purchase records.", "Delete error",
                         MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 else
                 {
-                    MessageBox.Show("Can not delete item. Check database connection", "Database error",
-                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Can not delete item. Check database connection", "Database error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             finally

@@ -91,8 +91,7 @@ namespace Hansaka_017_GUI_CW_2026
                 int count = (int)db.cmd.ExecuteScalar();
                 string newId = "U" + (count + 1).ToString("000");
 
-                db.cmd.CommandText =
-                    "INSERT INTO USERT (userID, userNAME, passwordVAR, ROLE) VALUES (@id, @u, @p, 'Staff')";
+                db.cmd.CommandText = "INSERT INTO USERT (userID, userNAME, passwordVAR, ROLE) VALUES (@id, @u, @p, 'Staff')";
                 db.cmd.Parameters.Clear();
                 db.cmd.Parameters.AddWithValue("@id", newId);
                 db.cmd.Parameters.AddWithValue("@u", username);
